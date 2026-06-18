@@ -1,1 +1,139 @@
-// code review
+/**
+ * This class defines an integer matrix of size 5 x 4.
+ * It includes methods (i) to check whether the matrix has
+ * zeros in all places, (ii) to transpose the matrix, 
+ * (iii) to multiply the matrix by a scalar constant, and 
+ * (iv) to print the matrix.
+ */
+/**
+ * 
+ */
+public class IntegerMatrix {
+	//attributes
+	private int[][] ints; 
+	
+	//constructor
+	public IntegerMatrix(int numberOfCols, int numberOfRows) {
+		ints = new int[numberOfRows][numberOfCols];
+	}
+	
+	
+	//getter methods
+	public int[][] getInts() {
+		return ints;
+	}
+	public int numberOfRows() {
+		return this.ints.length;
+	}
+	//all rows in matrix have equal number of columns
+	public int numberOfColumns() {
+		return this.ints[0].length;
+	}
+	
+	/**This method checks whether all elements are zeros. 
+	 * 
+	 * @return Boolean value indicating whether the matrix has
+	 * zeros all over.
+	 */
+	public boolean hasZeroesOnly () {
+		boolean result = true;
+		for (int i = 0; i < this.ints.length; i++){
+			for (int j = 0; j < this.ints[i].length; j++){
+				if (this.ints[i][j] != 0) {
+					result = false;
+					break;
+				}
+			}
+		}
+		return result;
+	}
+	
+	/** This method transposes the given matrix.
+	* @return the transposed matrix. */
+	public IntegerMatrix transpose () {
+		IntegerMatrix result = new IntegerMatrix (this.numberOfColumns(),this.numberOfRows());
+		for (int i = 0; i < this.ints.length; i++) {
+			for (int j = 0; j < this.ints[i].length; j++) {
+				result.getInts()[j][i] = this.ints[i][j];
+			}
+		}
+		return result;
+	}
+	
+	/** This method multiples the given matrix by a constant.
+	* @param k The constant to be multiplied.
+	* @return the computed matrix. */
+	public IntegerMatrix scalarMultiply (int k) {
+		IntegerMatrix result = new IntegerMatrix (numberOfRows(),numberOfColumns());
+		for (int i = 0; i < this.ints.length; i++) {
+			for (int j = 0; j < this.ints[i].length; j++) {
+				result.getInts()[i][j] = k * this.ints[i][j];
+			}
+		}
+		return result;
+	}
+	
+	/** This method prints the given matrix. */
+	public void printMatrix() {
+		for (int i = 0; i < this.ints.length; i++) {
+			for (int j = 0; j < this.ints[i].length; j++) {
+				System.out.print (" " + this.ints[i][j]);
+			}
+			System.out.println();
+		}
+		
+	
+	}
+	/** 
+	 * This method confirms whether the matrix is symmetric. 
+	 */
+	public boolean isSymmetric() {
+		if(this.numberOfRows()==this.numberOfColumns()) {
+			for(int i=0; i<this.ints.length; i++) {
+				for(int j=0; j<this.ints[i].length; j++) {
+					if(this.getInts()[i][j] != transpose().getInts()[i][j]) {
+						return false;
+					}
+				}
+			}
+			return true;
+		}
+		return false;
+	}
+	/**
+	 * This method multiplies one dimensional array to another of same size.
+	 */
+	public int multiply1d(int[] A, int[] B) {
+		int sum = 0;
+		for(int i=0;i<A.length;i++) {
+				sum = A[i]+B[i];
+			}
+		return sum;
+		}
+
+	
+	/**
+	 * This method multiplies one matrix by another. 
+	 */
+	public IntegerMatrix multiply(IntegerMatrix A){
+		IntegerMatrix result = new IntegerMatrix(this.numberOfRows(),A.numberOfColumns());
+		if(this.numberOfRows() != A.numberOfColumns()) {
+			System.out.println("The matrices are not compatible.");
+		}
+		else {
+			for (int i = 0; i < this.numberOfRows(); i++) {
+	            for (int j = 0; j < A.numberOfColumns(); j++) {
+	                for (int k = 0; k < this.numberOfColumns(); k++) {
+	                    result.getInts()[i][j] += this.getInts()[i][k] * A.getInts()[k][j];
+	                }
+	            }
+	        }
+					
+		}
+		return result;
+		
+	}
+}
+
+	
+
